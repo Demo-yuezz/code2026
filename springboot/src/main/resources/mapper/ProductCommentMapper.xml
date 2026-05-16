@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ProductCommentMapper">
+
+    <select id="selectAll" resultType="com.example.entity.ProductComment">
+        select pc.*, user.name as userName, user.avatar as userAvatar,
+               goods.name as goodsName, goods.img as goodsImg
+        from product_comment pc
+        left join user on pc.user_id = user.id
+        left join goods on pc.goods_id = goods.id
+        <where>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="goodsName != null"> and goods.name like concat('%', #{goodsName}, '%')</if>
+        </where>
+        order by pc.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.ProductComment">
+        select * from product_comment where id = #{id}
+    </select>
+
+    <select id="selectByGoodsId" resultType="com.example.entity.ProductComment">
+        select pc.*, user.name as userName, user.avatar as userAvatar
+        from product_comment pc
+        left join user on pc.user_id = user.id
+        where goods_id = #{goodsId} and (parent_id is null or parent_id = 0)
+        order by pc.id desc
+    </select>
+
+    <select id="selectAllByGoodsId" resultType="com.example.entity.ProductComment">
+        select pc.*, user.name as userName, user.avatar as userAvatar
+        from product_comment pc
+        left join user on pc.user_id = user.id
+        where goods_id = #{goodsId}
+        order by pc.id asc
+    </select>
+
+    <select id="selectReplies" resultType="com.example.entity.ProductComment">
+        select pc.*, user.name as userName, user.avatar as userAvatar
+        from product_comment pc
+        left join user on pc.user_id = user.id
+        where parent_id = #{parentId}
+        order by pc.id asc
+    </select>
+
+    <delete id="deleteById">
+        delete from product_comment where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.ProductComment" useGeneratedKeys="true" keyProperty="id">
+        insert into product_comment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="goodsId != null">goods_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="content != null">content,</if>
+            <if test="time != null">time,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="likeCount != null">like_count,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="content != null">#{content},</if>
+            <if test="time != null">#{time},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="likeCount != null">#{likeCount},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ProductComment">
+        update product_comment
+        <set>
+            <if test="content != null">content = #{content},</if>
+            <if test="likeCount != null">like_count = #{likeCount},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="addLike">
+        update product_comment set like_count = ifnull(like_count, 0) + 1 where id = #{id}
+    </update>
+
+    <update id="reduceLike">
+        update product_comment set like_count = ifnull(like_count, 0) - 1 where id = #{id} and like_count > 0
+    </update>
+
+    <select id="selectByUserId" resultType="com.example.entity.ProductComment">
+        select pc.*, goods.name as goodsName, goods.img as goodsImg
+        from product_comment pc
+        left join goods on pc.goods_id = goods.id
+        where pc.user_id = #{userId} and (pc.parent_id is null or pc.parent_id = 0)
+        order by pc.id desc
+    </select>
+
+</mapper>

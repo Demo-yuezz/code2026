@@ -1,0 +1,87 @@
+package com.example.service;
+
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ObjectUtil;
+import com.example.entity.Account;
+import com.example.entity.Recharge;
+import com.example.entity.User;
+import com.example.exception.CustomException;
+import com.example.mapper.RechargeMapper;
+import com.example.mapper.UserMapper;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import jakarta.annotation.Resource;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * 业务处理
+ **/
+@Service
+public class RechargeService {
+
+    @Resource
+    private RechargeMapper rechargeMapper;
+    @Resource
+    UserMapper userMapper;
+
+    /**
+     * 新增
+     */
+    public void add(Recharge recharge) {
+        // 支付宝充值不在这里处理，等支付成功后再充值
+        if ("支付宝".equals(recharge.getType())) {
+            recharge.setTime(DateUtil.now());
+            rechargeMapper.insert(recharge);
+            return;
+        }
+        // 微信支付和好友代付直接充值
+        Integer userId = recharge.getUserId();
+        User user = userMapper.selectById(userId);
+        user.setAccount(user.getAccount().add(recharge.getMoney()));
+        userMapper.updateById(user);
+        recharge.setTime(DateUtil.now());
+        rechargeMapper.insert(recharge);
+    }
+
+    /**
+     * 删除
+     */
+    public void deleteById(Integer id) {
+        rechargeMapper.deleteById(id);
+    }
+
+    /**
+     * 修改
+     */
+    public void updateById(Recharge recharge) {
+        rechargeMapper.updateById(recharge);
+    }
+
+    /**
+     * 根据ID查询
+     */
+    public Recharge selectById(Integer id) {
+        return rechargeMapper.selectById(id);
+    }
+
+    /**
+     * 查询所有
+     */
+    public List<Recharge> selectAll(Recharge recharge) {
+        return rechargeMapper.selectAll(recharge);
+    }
+
+    /**
+     * 分页查询
+     */
+    public PageInfo<Recharge> selectPage(Recharge recharge, Integer pageNum, Integer pageSize) {
+        PageHelper.startPage(pageNum, pageSize);
+        List<Recharge> list = rechargeMapper.selectAll(recharge);
+        return PageInfo.of(list);
+    }
+
+
+
+}

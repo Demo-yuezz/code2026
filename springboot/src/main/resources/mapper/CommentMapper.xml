@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CommentMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Comment">
+        select `comment`.*, user.name as userName, user.avatar as userAvatar,
+               goods.name as goodsName, goods.img as goodsImg,
+               orders.order_no as orderNo
+        from `comment`
+        left join user on `comment`.user_id = user.id
+        left join goods on `comment`.goods_id = goods.id
+        left join orders on `comment`.order_id = orders.id
+        <where>
+            <if test="userId != null"> and `comment`.user_id = #{userId}</if>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="goodsName != null"> and goods.name like concat('%', #{goodsName}, '%')</if>
+        </where>
+        order by `comment`.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Comment">
+        select * from `comment` where id = #{id}
+    </select>
+
+    <select id="selectByGoodsId" resultType="com.example.entity.Comment">
+        select `comment`.*, user.name as userName, user.avatar as userAvatar
+        from `comment`
+        left join user on `comment`.user_id = user.id
+        where goods_id = #{goodsId} and (parent_id is null or parent_id = 0)
+        order by `comment`.id desc
+    </select>
+
+    <select id="selectReplies" resultType="com.example.entity.Comment">
+        select `comment`.*, user.name as userName, user.avatar as userAvatar
+        from `comment`
+        left join user on `comment`.user_id = user.id
+        where parent_id = #{parentId}
+        order by `comment`.id asc
+    </select>
+
+    <delete id="deleteById">
+        delete from `comment` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Comment" useGeneratedKeys="true" keyProperty="id">
+        insert into `comment`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="score != null">score,</if>
+            <if test="content != null">content,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="goodsId != null">goods_id,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="likeCount != null">like_count,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="score != null">#{score},</if>
+            <if test="content != null">#{content},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="likeCount != null">#{likeCount},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Comment">
+        update `comment`
+        <set>
+            <if test="score != null">score = #{score},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="likeCount != null">like_count = #{likeCount},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="addLike">
+        update `comment` set like_count = ifnull(like_count, 0) + 1 where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,23 @@
+# IDE
+.idea/
+.vscode/
+
+# Java / Spring Boot
+springboot/target/
+springboot/*.jar
+springboot/*.war
+springboot/.mvn/
+springboot/mvnw
+springboot/mvnw.cmd
+
+# Node / Vue
+vue/node_modules/
+vue/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.local

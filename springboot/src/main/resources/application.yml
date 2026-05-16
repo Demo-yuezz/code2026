@@ -1,0 +1,32 @@
+server:
+  port: 9090
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/code2026?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# 配置mybatis实体和xml映射
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+fileBaseUrl: http://localhost
+
+# 支付宝沙箱配置
+alipay:
+  appId: "9021000162600706"
+  privateKey: "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCZimVc6HYMlMCvhg0uF2zs5pFAiDy9pdPO2+NX39gSh2wcQMBDmfsSPj30gsiYdIJWptqKjqH6Sv3bdUpgKvc6LCVtZda2dBF+3Um/QecHD12Ll/ZwdF7jW0XEDfH15WQ9VSN74RTvXPUj99VLbwLeDtOUwrManvzFa7UnFSolyDx5x7gkbfXnaoM/6+hnI1zIu6pDCwKIU4CgU5xcQFOBqam43gQyfh6mPx1sYOszroJeZxlsx7iHNCvy6mkxjcIK+BDQrIWaIpbjkjk4Vgf4orI6lumaGTfTIaYe6Wwg7yZT5olZoDVj5F/13S9BVbuQpWUMQX7XKdHcNegdxrdRAgMBAAECggEARspQQa3L/7D1xfeATCfwyKjlf2NQ3f9+0HkBMJq7/I8DgWM5QfHUmGyqE/nYkrHlBh6X1Bo/BC9fK7fAOuaUZfXEq9OwUx7gkiVkwxGXeuHSt3Gw5dhBh4GlgOcND9pbhQuj+JGmHVY2kAbMCKN+JvOfCY9bFIMI99zZANP5QsF8LENpJ/18CIo+DvPGpDt1Tv2gb2F6hC5LZKLgYuhSCBs6qHAsmrE+oCBDrA3PHi2+BpvdDDYJzikGQD7JX/zjnjcsCQiQGGgN4lFqydZ7pYjPOK44Y4arDAqzTKwd82AqutIYUAxllKwHjD+Hxl6iMPNqhHdTvNP3kASBGlL1oQKBgQD2tGfFEqv/TNPwQHPTCHEQX3HzQ+l8pIKbGPDwxTZHisVNyEePSHzVrJurs9CcngkbDmVYhG9P2TveOeUOLIpGFxG/B/Ojl+SaxzhYaYwI8Q0DFe6lamrDOUVz70B8TpxWrhRY0aY24bXJzrT+ydJY09tzSqK9QOd19/8wlJqZEwKBgQCfU1/nUJmZ1OR2uV7SikKnatJt44dg1bYPUs3JKQdLMsOH5aa/pk/3BOYsjNV7a5UIhWaCakA6jfRVxxOB71bSRsT0C2CgHqPe4MeRjAQr7s7IAV3Ev2FV39OpWKvC43zIPAujqz/Thx293nA0NmQz5+qVlA6oM9jbsDFrs5E+iwKBgQDjlO75XM0wGYaV5k8yyWHL0dCDsg1tPzGAtFRoN/Vnr/ttUqm44wzN7Io6rgluwVbzD6esLZel2GcjDNNh7PKtz9A+Iq6+Jnvr0IYJAWz+PqhbRVs+W1obt/R7C6W4RqhwSexZNyWXEUaq4TYUqMeTy/RwedSAs6QSLnHKNfwb4wKBgCfomn02k0MVMKUMidPzDf8hotQjyiVXYuMzuphIzqrnbFL+E2auIhmeAInoPRFNQWeBAsxoEO6Z4DocQ6aobPb/AxaeQvXYtvN9GoA6slDO4Lz4mqRNy/PWvQ4OR/fpQ7hkUgYNP0+c6LZGoZRyi2b1EK2nCITZd9iPqdFwiVFBAoGAGhFIo4m9N+/hrnYA9srQAMr9wtAovyIbnEBYc5o6p+WiCfigHKyGCgtbpSJbQBRhq4PQdhIy+2AsQmyL34ANOwh40NLWY5wawJNWV3LWGU2Wt4eTN1YiDURmyEqYwuG+ASrTQTlsPg9dZRG/21ogatRnLjSQdjJS8s1LOwki6Ew="
+  alipayPublicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArFemsOu0koSTLwI8yyXNmM2dX0se0DbxajND7Zz6TlWbyRPO2aeJj6zK9PetUzcK+y06uanOYRUAjQwl48uXwVl2cEANtAj8KdhMFTU/3J2C2yaKKuNkdFc5EXypd9WmBq8zfY0L17KpgydyCskW2ZuYQc0C9FRKX57sOG0P1n+CAuaXxXKa0O8Y/y3MOKJRz8b2WVDQe2IxLEEzkpAHfsBEWurlh5uu0JbF0RUxaOELF/bHAQIBEbv/BETVuxfaC96/wVg7AMRU+Wd7Be7uJi0BO83brVmzXEbJlukMdPGvMuItvd0lA3vnlV+VbwE95EiPyt6DeWjIC3/XfyhpCwIDAQAB"
+  gateway: "https://openapi-sandbox.dl.alipaydev.com/gateway.do"
+  notifyUrl: "http://wc47e744.natappfree.cc/alipay/notify"
+  returnUrl: "http://wc47e744.natappfree.cc/alipay/return"
